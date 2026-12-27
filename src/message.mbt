@@ -464,6 +464,7 @@ pub fn build_signal(
   body : Bytes,
   signature : String,
   serial : Int32,
+  destination? : String,
 ) -> Bytes {
   let b = Buffer::Buffer()
   b.write_byte(0x6C) // little endian
@@ -476,6 +477,9 @@ pub fn build_signal(
   put_field(hf, FIELD_PATH, "o", path)
   put_field(hf, FIELD_INTERFACE, "s", interface)
   put_field(hf, FIELD_MEMBER, "s", member)
+  if destination is Some(destination) {
+    put_field(hf, FIELD_DESTINATION, "s", destination)
+  }
   if signature.length() > 0 {
     put_field(hf, FIELD_SIGNATURE, "g", signature)
   }

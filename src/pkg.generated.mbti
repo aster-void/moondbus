@@ -19,7 +19,7 @@ pub fn build_method_call(String, String, String, String, Bytes, String, Int32) -
 
 pub fn build_method_return(String, Int32, Bytes, String, Int32) -> Bytes
 
-pub fn build_signal(String, String, String, Bytes, String, Int32) -> Bytes
+pub fn build_signal(String, String, String, Bytes, String, Int32, destination? : String) -> Bytes
 
 pub fn build_variant_string(String) -> Bytes
 
